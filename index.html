@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhajan Sagar | Divine Lyrics</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root {
+  /* PRIMARY THEME */
+  --primary-color: #C654C3;
+  --secondary-color: #BDB2FF;
+  --accent-color: #b96745;
+
+  /* BACKGROUNDS */
+  --body-bg: #faf7f0;
+  --navbar-bg: #fffdf9;
+  --card-bg: #ffffff;
+  --card-hover-bg: #fff9ed;
+  --login-bg: #ffffff;
+  --input-bg: #ffffff;
+  --lyrics-bg: #fffdf9;
+
+  /* TEXT */
+  --text-primary: #37332e;
+  --text-secondary: #777064;
+  --text-muted: #a39b8e;
+  --text-highlight: #b96745;
+  --text-error: #c94d42;
+  --text-button: #ffffff;
+
+  /* BORDERS */
+  --border-color: #eee7db;
+  --border-accent: #ead8bd;
+  --border-input: #e5ddd1;
+  --border-navbar: #eee8de;
+
+  /* BUTTONS */
+  --button-bg: #d88b35;
+  --button-hover-bg: #bd7528;
+  --button-text: #ffffff;
+
+  --logout-bg: #fff8ed;
+  --logout-border: #FF7873;
+  --logout-text: #555;
+
+  /* HERO */
+  --hero-overlay: #38271d66;
+  --hero-title: #fffaf1;
+  --hero-subtitle: #fff2dc;
+
+  /* SEARCH */
+  --search-bg: #ffffff;
+  --search-border: #e8dfd1;
+  --search-text: #37332e;
+  --search-placeholder: #aaa193;
+
+  /* LYRICS */
+  --lyrics-text: #514a40;
+  --lyrics-title: #b96745;
+  --lyrics-icon: #d88b35;
+
+  /* SHADOWS */
+  --shadow-color: #65502b12;
+  --shadow-main: 0 12px 45px var(--shadow-color);
+
+  /* RADIUS */
+  --radius-small: 8px;
+  --radius-medium: 14px;
+  --radius-large: 22px;
+
+  /* SPACING */
+  --section-padding: 45px;
+  --card-padding: 25px;
+
+  /* TRANSITIONS */
+  --transition: 0.25s ease;
+}
+
+
+/* ==========================================
+   GLOBAL RESET
+========================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--body-bg);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  transition: background var(--transition);
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+
+/* ==========================================
+   LOGIN PAGE
+========================================== */
+
+#loginPage {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+
+  background:
+    radial-gradient(circle at 15% 15%,
+      #f4e4c9 0%,
+      transparent 40%),
+    radial-gradient(circle at 85% 85%,
+      #f6e5d9 0%,
+      transparent 40%),
+    #faf7f0;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 410px;
+
+  background: var(--login-bg);
+  border: 1px solid var(--border-color);
+
+  padding: 45px 35px;
+  border-radius: var(--radius-large);
+
+  text-align: center;
+
+  box-shadow: 0 20px 60px #80603912;
+}
+
+.login-icon {
+  font-size: 55px;
+  margin-bottom: 18px;
+}
+
+.login-box h1 {
+  font-family: 'Playfair Display', serif;
+  color: var(--accent-color);
+  font-size: 36px;
+}
+
+.login-box p {
+  color: var(--text-secondary);
+  margin: 12px 0 30px;
+  font-size: 14px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 16px;
+
+  border: 1px solid var(--border-input);
+  background: var(--input-bg);
+
+  color: var(--text-primary);
+  border-radius: var(--radius-medium);
+
+  outline: none;
+  transition: var(--transition);
+}
+
+.login-box input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px #d88b351a;
+}
+
+.login-box input::placeholder {
+  color: var(--text-muted);
+}
+
+#error {
+  color: var(--text-error);
+  font-size: 13px;
+  margin-top: 15px;
+  min-height: 18px;
+}
+
+
+/* ==========================================
+   PRIMARY BUTTON
+========================================== */
+
+.primary-btn {
+  width: 100%;
+  padding: 15px;
+
+  background: var(--button-bg);
+  border: none;
+
+  color: var(--button-text);
+  border-radius: var(--radius-medium);
+
+  font-weight: 700;
+  font-size: 14px;
+
+  box-shadow: 0 6px 16px #d88b3529;
+}
+
+.primary-btn:hover {
+  background: var(--button-hover-bg);
+  transform: translateY(-2px);
+  box-shadow: 0 9px 20px #d88b3535;
+}
+
+
+/* ==========================================
+   MAIN WEBSITE
+========================================== */
+
+#mainPage {
+  display: none;
+  min-height: 100vh;
+}
+
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.navbar {
+  height: 76px;
+  padding: 0 7%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid var(--border-navbar);
+  background: var(--navbar-bg);
+
+  box-shadow: 0 3px 15px #6b50200a;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  color: var(--accent-color);
+
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.logo span {
+  color: var(--text-primary);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-right span {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.logout-btn {
+  background: var(--logout-bg);
+  border: 1px solid var(--logout-border);
+  border-radius: 50px;
+  color: var(--logout-text);
+  font-size: 13px;
+  font-weight: 600;
+  height: 35px;
+  width: 35px;
+}
+
+.logout-btn:hover {
+  background: #f8ead7;
+  border-color: var(--primary-color);
+}
+
+
+/* ==========================================
+   HERO / COVER
+========================================== */
+
+.hero {
+  min-height: 32vh;
+  padding: 65px 20px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      120deg,
+      #5b3425a8,
+      #9a5a2c75
+    ),
+    url('https://m.media-amazon.com/images/I/714btAGSmSL._SX679_.jpg')
+    center/cover;
+}
+
+.hero::before {
+  content: "श्री श्याम";
+  font-size: 50px;
+  color: #fff;
+  opacity: 0.4;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+
+  font-size: clamp(35px, 5vw, 55px);
+
+  color: var(--hero-title);
+  position: relative;
+
+  text-shadow: 0 3px 15px #0003;
+}
+
+.hero p {
+  color: var(--hero-subtitle);
+  margin-top: 14px;
+  font-size: 15px;
+
+  position: relative;
+}
+
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.content {
+  max-width: 1150px;
+  margin: auto;
+
+  padding: var(--section-padding) 25px 75px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 24px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  color: var(--text-primary);
+}
+
+.section-heading span {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+
+/* ==========================================
+   SEARCH BAR
+========================================== */
+
+.search-box {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  background: var(--search-bg);
+  border: 1px solid var(--search-border);
+
+  border-radius: var(--radius-medium);
+
+  padding: 0 18px;
+  margin-bottom: 35px;
+
+  box-shadow: 0 4px 15px #80603908;
+
+  transition: var(--transition);
+}
+
+.search-box:focus-within {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px #d88b3517;
+}
+
+.search-box span {
+  font-size: 23px;
+  color: var(--primary-color);
+}
+
+.search-box input {
+  width: 100%;
+
+  padding: 18px 12px;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: var(--search-text);
+  font-size: 14px;
+}
+
+.search-box input::placeholder {
+  color: var(--search-placeholder);
+}
+
+
+/* ==========================================
+   SONG GRID
+========================================== */
+
+.song-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+  gap: 23px;
+}
+
+
+/* ==========================================
+   SONG CARDS
+========================================== */
+
+.song-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+
+  padding: var(--card-padding);
+
+  border-radius: var(--radius-large);
+
+  cursor: pointer;
+
+  transition: var(--transition);
+
+  min-height: 190px;
+
+  box-shadow: 0 5px 20px #80603909;
+}
+
+.song-card:hover {
+  transform: translateY(-6px);
+
+  border-color: #e9c99d;
+  background: var(--card-hover-bg);
+
+  box-shadow: 0 14px 30px #80603916;
+}
+
+.song-icon {
+  color: var(--primary-color);
+  font-size: 27px;
+  margin-bottom: 17px;
+}
+
+.song-card h3 {
+  font-family: 'Playfair Display', serif;
+
+  font-size: 21px;
+  margin-bottom: 12px;
+
+  color: var(--text-primary);
+}
+
+.song-card p {
+  color: var(--text-secondary);
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.read-more {
+  display: block;
+
+  color: var(--accent-color);
+  font-size: 12px;
+  font-weight: 700;
+
+  margin-top: 18px;
+  letter-spacing: 0.5px;
+}
+
+
+/* ==========================================
+   NO SEARCH RESULTS
+========================================== */
+
+#noResults {
+  text-align: center;
+  color: var(--text-secondary);
+
+  display: none;
+  padding: 55px 10px;
+}
+
+
+/* ==========================================
+   LYRICS PAGE
+========================================== */
+
+#lyricsPage {
+  display: none;
+
+  max-width: 850px;
+  margin: auto;
+
+  padding: 45px 25px 80px;
+}
+
+
+/* ==========================================
+   BACK BUTTON
+========================================== */
+
+.back-btn {
+  background: #fffaf2;
+  color: var(--accent-color);
+  border: 1px solid var(--border-accent);
+  padding: 11px 19px;
+  border-radius: var(--radius-small);
+  margin-bottom: 30px;
+  margin-top: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.back-btn:hover {
+  background: #f8ead7;
+  border-color: var(--primary-color);
+}
+
+
+/* ==========================================
+   LYRICS CONTAINER
+========================================== */
+
+.lyrics-container {
+  background: var(--lyrics-bg);
+
+  border: 1px solid var(--border-color);
+
+  padding: 50px 30px;
+
+  border-radius: var(--radius-large);
+
+  text-align: center;
+
+  box-shadow: 0 10px 35px #8060390d;
+}
+
+.lyrics-container .om {
+  font-size: 40px;
+  color: var(--lyrics-icon);
+
+  margin-bottom: 20px;
+}
+
+.lyrics-container h1 {
+  font-family: 'Playfair Display', serif;
+
+  font-size: clamp(28px, 5vw, 40px);
+
+  color: var(--lyrics-title);
+  margin-bottom: 12px;
+}
+
+.lyrics-container .subtitle {
+  color: var(--text-muted);
+  margin-bottom: 38px;
+  font-size: 13px;
+}
+
+#lyricsText {
+  font-size: 17px;
+  line-height: 2.3;
+
+  white-space: pre-line;
+
+  color: var(--lyrics-text);
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.footer {
+  text-align: center;
+
+  color: var(--text-muted);
+
+  padding: 28px;
+
+  border-top: 1px solid var(--border-navbar);
+
+  font-size: 12px;
+  background: var(--navbar-bg);
+}
+
+
+/* ==========================================
+   RESPONSIVE TABLET
+========================================== */
+
+@media (max-width: 800px) {
+
+  .song-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .navbar {
+    padding: 0 4%;
+  }
+
+}
+
+
+/* ==========================================
+   RESPONSIVE MOBILE
+========================================== */
+
+@media (max-width: 550px) {
+
+  .song-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .navbar {
+    padding: 0 18px;
+    height: 68px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .nav-right {
+    gap: 10px;
+  }
+
+  .nav-right span {
+    display: none;
+  }
+
+  .content {
+    padding: 35px 18px 60px;
+  }
+
+  .section-heading h2 {
+    font-size: 24px;
+  }
+
+  .hero {
+    min-height: 30vh;
+    padding: 45px 18px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .lyrics-container {
+    padding: 20px 10px;
+    margin: 5px 10px 30px 10px;
+  }
+
+  #lyricsText {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  #lyricsPage {
+    padding: 0px 10px;
+  }
+
+  .login-box {
+    padding: 38px 23px;
+  }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+  .logo {
+    font-size: 18px;
+  }
+  .logout-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  .hero h1 {
+    font-size: 29px;
+  }
+
+}
+
+</style>
+</head>
+<body>
+<!-- LOGIN PAGE -->
+<section id="loginPage">
+  <div class="login-box">
+    <div class="login-icon">ॐ</div>
+    <h1>Bhajan Sagar</h1>
+    <p>Enter the world of divine melodies</p>
+    <form id="loginForm">
+      <input
+        type="text"
+        id="username"
+        placeholder="Username"
+        autocomplete="username"
+        required
+      >
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button class="primary-btn" type="submit">
+        Enter Divine World →
+      </button>
+    </form>
+
+    <div id="error"></div>
+  </div>
+</section>
+
+
+<!-- MAIN WEBSITE -->
+
+<section id="mainPage">
+
+  <nav class="navbar">
+    <div class="logo">Bhajan<span>Sagar.</span></div>
+    <div class="nav-right">
+      <button class="logout-btn" onclick="logout()">⏻</button>
+    </div>
+  </nav>
+
+  <!-- HERO COVER -->
+
+  <header class="hero">
+    <h1>&nbsp;</h1>
+    <p>&nbsp;</p>
+  </header>
+
+  <!-- SONG LIST -->
+
+  <main class="content" id="homeContent">
+
+    <div class="section-heading">
+      <h2>Explore Bhajans</h2>
+      <span id="songCount"></span>
+    </div>
+
+    <div class="search-box">
+      <span>⌕</span>
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Search bhajans, deities or lyrics..."
+        autocomplete="off"
+      >
+    </div>
+    <div class="song-grid" id="songGrid"></div>
+    <div id="noResults">
+      <div style="font-size:35px">🔍</div>
+      <h3 style="margin:12px">No bhajan found</h3>
+      <p>Try searching with another name or keyword.</p>
+    </div>
+  </main>
+
+  <!-- FULL LYRICS PAGE -->
+  <section id="lyricsPage">
+    <button class="back-btn" onclick="goBack()">
+      ← Back to Bhajans
+    </button>
+
+    <div class="lyrics-container">
+      <h1 id="lyricsTitle"></h1>
+      <div class="subtitle">✦ Lyrics ✦</div>
+      <div id="lyricsText"></div>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    Made with devotion ❤️ | Bhajan Sagar
+  </footer>
+
+</section>
+
+
+<script>
+
+// ====================================
+// 1. JSON DATA - ADD SONGS HERE
+// ====================================
+
+const songs = [
+  {
+    id: 1,
+    title: "Shri Ram Bhajan",
+    deity: "Lord Rama",
+    lyrics: `श्री राम जय राम जय जय राम
+मन में बसें प्रभु सिया के राम
+
+तेरे नाम से रोशन जीवन
+तेरी कृपा से पावन मन
+
+राम नाम की ज्योति जलाएं
+प्रेम से मिलकर राम बुलाएं
+
+श्री राम जय राम जय जय राम`
+  },
+
+  {
+    id: 2,
+    title: "Krishna Murari",
+    deity: "Lord Krishna",
+    lyrics: `हे कृष्ण मुरारी, हे नंदलाला
+तेरे चरणों में जग उजियाला
+
+मुरली की धुन मन को भाए
+तेरा नाम हर दुख मिटाए
+
+राधे राधे नाम पुकारें
+प्रेम के दीप हृदय में धारें
+
+हे कृष्ण मुरारी, हे नंदलाला`
+  },
+
+  {
+    id: 3,
+    title: "Hanuman Chalisa",
+    deity: "Lord Hanuman",
+    lyrics: `
+    श्री गुरु चरन सरोज रज
+    निज मनु मुकुरु सुधारि
+
+    बरनऊँ रघुबर बिमल जसु
+    जो दायकु फल चारि
+
+    बुद्धिहीन तनु जानिके
+    सुमिरौं पवन-कुमार
+
+    बल बुद्धि विद्या देहु मोहिं
+    हरहु कलेस बिकार`
+  },
+
+  {
+    id: 4,
+    title: "Shiv Shankar Bhajan",
+    deity: "Lord Shiva",
+    lyrics: `ॐ नमः शिवाय, ॐ नमः शिवाय
+भोलेनाथ की महिमा गाएं
+
+जटा में गंगा, माथे चंदा
+शिव शंकर हैं सबसे सुंदर
+
+हर हर महादेव पुकारें
+मन मंदिर में दीप उतारें
+
+ॐ नमः शिवाय, ॐ नमः शिवाय`
+  },
+
+  {
+    id: 5,
+    title: "Ganesh Vandana",
+    deity: "Lord Ganesha",
+    lyrics: `गणपति बप्पा मोरया
+मंगल मूर्ति मोरया
+
+प्रथम तुम्हें हम शीश नवाएं
+तेरी कृपा से काम बनाएं
+
+विघ्न विनाशक नाम तुम्हारा
+सबके मन का एक सहारा
+
+गणपति बप्पा मोरया`
+  },
+
+  {
+    id: 6,
+    title: "Maa Durga Aarti",
+    deity: "Maa Durga",
+    lyrics: `जय माता दी, जय माता दी
+तेरे चरणों में दुनिया सारी
+
+ममता की तुम ज्योति जलाओ
+भटके मन को राह दिखाओ
+
+शक्ति स्वरूपा जग की माता
+तेरा नाम सभी दुख हरता
+
+जय माता दी, जय माता दी`
+  }
+];
+
+
+// ====================================
+// 2. LOGIN SYSTEM
+// ====================================
+const loginPage = document.getElementById("loginPage");
+const mainPage = document.getElementById("mainPage");
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+  if(username === "user" && password === "pass") {
+    // Save login session
+    localStorage.setItem("bhajanLoggedIn", "true");
+    document.getElementById("error").textContent = "";
+    showWebsite();
+  } else {
+    document.getElementById("error").textContent = "Invalid username or password!";
+  }
+});
+
+
+// ====================================
+// 3. SHOW WEBSITE
+// ====================================
+function showWebsite() {
+  loginPage.style.display = "none";
+  mainPage.style.display = "block";
+  document.getElementById("homeContent").style.display = "block";
+  document.getElementById("lyricsPage").style.display = "none";
+  renderSongs(songs);
+}
+
+
+// ====================================
+// 4. LOGOUT
+// ====================================
+function logout() {
+  localStorage.removeItem("bhajanLoggedIn");
+  mainPage.style.display = "none";
+  loginPage.style.display = "flex";
+  document.getElementById("username").value = "";
+  document.getElementById("password").value = "";
+  document.getElementById("searchInput").value = "";
+  renderSongs(songs);
+
+}
+
+
+// ====================================
+// 5. DISPLAY SONG CARDS
+// ====================================
+
+function renderSongs(songList) {
+  const grid = document.getElementById("songGrid");
+  grid.innerHTML = "";
+  document.getElementById("songCount").textContent=songList.length + " Songs";
+  document.getElementById("noResults").style.display =songList.length === 0 ? "block" : "none";
+  songList.forEach(song => {
+    const card = document.createElement("div");
+    card.className = "song-card";
+    const preview = song.lyrics
+      .replace(/\n/g, " ")
+      .substring(0, 75);
+    const icon = "";
+    const iconDiv = document.createElement("div");
+    iconDiv.className = "song-icon";
+    iconDiv.textContent = icon;
+    const title = document.createElement("h3");
+    title.textContent = song.title;
+    const description = document.createElement("p");
+    description.textContent = preview + "...";
+    const deity = document.createElement("p");
+    deity.style.marginTop = "10px";
+    const readMore = document.createElement("span");
+    readMore.className = "read-more";
+    readMore.textContent = "READ FULL LYRICS →";
+    card.append(iconDiv, title, description, deity, readMore);
+    card.addEventListener("click", () => {
+      openLyrics(song.id);
+    });
+    grid.appendChild(card);
+  });
+}
+
+
+// ====================================
+// 6. SEARCH FUNCTIONALITY
+// ====================================
+document.getElementById("searchInput").addEventListener("input", function() {
+  const query = this.value.toLowerCase().trim();
+  const filteredSongs = songs.filter(song => {
+    return (
+      song.title.toLowerCase().includes(query) ||
+      song.deity.toLowerCase().includes(query) ||
+      song.lyrics.toLowerCase().includes(query)
+    );
+  });
+  renderSongs(filteredSongs);
+});
+
+
+// ====================================
+// 7. OPEN FULL LYRICS
+// ====================================
+
+function openLyrics(songId) {
+  const song = songs.find(s => s.id === songId);
+  if(!song) return;
+  document.getElementById("lyricsTitle").textContent = song.title;
+  document.getElementById("lyricsText").textContent = song.lyrics;
+  document.getElementById("homeContent").style.display = "none";
+  document.getElementById("lyricsPage").style.display = "block";
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+// ====================================
+// 8. BACK BUTTON
+// ====================================
+function goBack() {
+  document.getElementById("lyricsPage").style.display = "none";
+  document.getElementById("homeContent").style.display = "block";
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+// ====================================
+// 9. CHECK EXISTING SESSION
+// ====================================
+window.addEventListener("DOMContentLoaded", function() {
+  const isLoggedIn = localStorage.getItem("bhajanLoggedIn");
+  if(isLoggedIn === "true") {
+    showWebsite();
+  } else {
+    loginPage.style.display = "flex";
+    mainPage.style.display = "none";
+  }
+});
+</script>
+</body>
+</html>
